@@ -18,4 +18,6 @@ Empty Keys is a C#, WPF based library for your game, as such there are a few pla
 
   - [Other Examples](http://emptykeys.com/Community/aft/4)
 
+  - [Generator Overview and source](http://emptykeys.com/Community/aft/7)
+
   - [API documentaion](http://emptykeys.com/EmptyKeysUI/index.aspx)
