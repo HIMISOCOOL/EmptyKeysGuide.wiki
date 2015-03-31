@@ -131,6 +131,9 @@ public class Game1 : Game
   ```
 
 13. Now your project should run with a hello world statement on a gray screen.
+
+    ![Gray screen](http://i.imgur.com/GFRoocw.png)
+
  - To enable the UI elements to be transparent
 
     ![Transparent background](http://i.imgur.com/bFQZgcv.png), 
