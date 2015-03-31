@@ -1,0 +1,1 @@
+If there is somthing wrong with the content of the wiki please place an issue, if there is something you need help with we prefer you use the [forums](http://emptykeys.com/Community/)
