@@ -3,10 +3,10 @@ The following is to get started with EmptyKeys with Monogame
 ***
 
 
-- Create a Monogame project
+1. Create a Monogame project
   - Add a Folder called UI to the project
 
-- Extract EmptyKeysUIvxxxx.zip to a folder called EmptyKeys in the same folder that has the sln file
+2. Extract EmptyKeysUIvxxxx.zip to a folder called EmptyKeys in the same folder that has the sln file
   - Your Folders should now look like this
   - Solution folder
     - EmptyKeys
@@ -17,45 +17,45 @@ The following is to get started with EmptyKeys with Monogame
       - Sunburn
     - MonoGame Game
 
-- Add a reference to these three dlls in the MonoGame Project
+3. Add a reference to these three dlls in the MonoGame Project
   - EmptyKeys.UserInterface (EmptyKeys/Common/AnyCPU)
   - EmptyKeys.UserInterface.Core (EmptyKeys/Common/AnyCPU)
   - EmptyKeys.UserInterface.MonogGame (EmptyKeys/MonoGame/AnyCPU)
 
-- Create a WPF User Control Library called UserInterface
+4. Create a WPF User Control Library called UserInterface
   - Add a reference to EmptyKeys.UserInterface.Designer (in the folder EmptyKeys/Generator/AnyCPU)
 
-- Right Click The UserInteface Project and click Properties, go down to Build Events and add Edit Post-Build...
+5. Right Click The UserInteface Project and click Properties, go down to Build Events and add Edit Post-Build...
   - Add the Following (replace `<MonoGame Game>` with the name of your project): 
-```
-$(ProjectDir)..\EmptyKeys\Generator\ekUiGen.exe -i=$(ProjectDir) -o=$(ProjectDir)..\<MonoGame Game>\UI -oa=$(ProjectDir)..\<MonoGame Game>\Content -rm=MonoGame
-```
+    ```
+    $(ProjectDir)..\EmptyKeys\Generator\ekUiGen.exe -i=$(ProjectDir) -o=$(ProjectDir)..\<MonoGame Game>\UI -    oa=$(ProjectDir)..\<MonoGame Game>\Content -rm=MonoGame
+    ```
 
-- Add a WPF UserControl to the UserInterface Project
+6. Add a WPF UserControl to the UserInterface Project
 
-- Add EmptyKeys.UserInterface.Designer as an xmlns on the control like so
+7. Add EmptyKeys.UserInterface.Designer as an xmlns on the control like so
   - `xmlns:ek="clr-namespace:EmptyKeys.UserInterface.Designer;assembly=EmptyKeys.UserInterface.Designer"`
-  - (Do not worry about the errors saying UIRoot doesn't exist in the namespace)
+  - (if you get errors saying UIRoot doesn't exist in the namespace, locate the dll, go to properties and unblock the file)
 
-- Change the root element from `UserControl` to `ek:UIRoot` and rename the File to BasicUI
-  - (Do not worry about the error saying type 'ek:UIRoot' was not found)
+8. Change the root element from `UserControl` to `ek:UIRoot` and rename the File to BasicUI
+  - (If you get errors saying type 'ek:UIRoot' was not found, locate the dll, go to properties and unblock the file)
   - You can delete UserControl.cs from the project, it won't be used 
 
-- Add some basic xaml to the control like this
+9. Add some basic xaml to the control like this
   `<TextBlock Text="Hello World" Grid.Row="0" />`
   
-- Build the UserInterface Project, if it succeded there will be somthing similar in your Output window  
-`========== Build: 1 succeeded or up-to-date, 0 failed, 2 skipped, Completed at 3/31/2015 6:41:56 PM ==========`
+10. Build the UserInterface Project, if it succeded there will be somthing similar in your Output window  
+    `========== Build: 1 succeeded or up-to-date, 0 failed, 2 skipped, Completed at 3/31/2015 6:41:56 PM ==========`
 
-- In the MonoGame project, right click the UI folder and add the generated class(es)
+    - In the MonoGame project, right click the UI folder and add the generated class(es)
 
-- Double click on Content.mgcb to open the Monogame Content Builder
+11. Double click on Content.mgcb to open the Monogame Content Builder
   - Add the spritefont "Segoe_UI_9_Regular" and any other media you would like by right clicking "content" and pressing "add item" from the content folder in your MonoGame project
   - Press f6 to build the assets, the space on the right of the program will show if it was successful after a few seconds
 
-- Under Game1.cs in the MonoGame project add the following lines
+12. Under Game1.cs in the MonoGame project add the following lines
   
-``` C#
+    ``` C#
 public class Game1 : Game
     {
         GraphicsDeviceManager graphics;
@@ -129,5 +129,22 @@ public class Game1 : Game
             base.Draw(gameTime);
         }
   ```
+
+13. Now your project should run with a hello world statement on a gray screen.
+ - To enable the UI elements to be transparent
+
+    ![Transparent background](http://i.imgur.com/bFQZgcv.png), 
+
+    set the `Background` field to `Transparent` like so
+```
+<ek:UIRoot 
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ek="clr-namespace:EmptyKeys.UserInterface.Designer;assembly=EmptyKeys.UserInterface.Designer" 
+      mc:Ignorable="d" 
+      d:DesignHeight="300" d:DesignWidth="300" Background="Transparent">
+```
 
 For any help with getting your project setup see [these examples](https://github.com/EmptyKeys/UI_Examples/tree/master/BasicUI_MonoGame), for more or come to [the forums](http://emptykeys.com/Community/)
