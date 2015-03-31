@@ -1,4 +1,3 @@
-##Guides
 - [Mvvm and Databinding](http://emptykeys.com/Community/aft/10)
 
 - [Styles, Themes and Control Templates](http://emptykeys.com/Community/aft/8)
