@@ -1,4 +1,7 @@
-##Basic Guide
+The following is to get started with EmptyKeys with Monogame
+
+***
+
 
 - Create a Monogame project
   - Add a Folder called UI to the project
