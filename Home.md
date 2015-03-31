@@ -4,8 +4,6 @@ Here we will be adding some Guides to using EmptyKeys with your project.
 
 Empty Keys is a C#, WPF based library for your game, as such there are a few platforms it works on.
 
-If there is somthing wrong with the content of the wiki please place an issue, if there is something you need help with we prefer you use the [forums](http://emptykeys.com/Community/)
-
 * [Monogame Guides](https://github.com/HIMISOCOOL/EmptyKeysGuide/wiki/MonoGame-Guides)
 * Synapse Gaming SunBurn Guides
 * FNA Guides
