@@ -10,6 +10,11 @@ The following is to get started with EmptyKeys with Monogame
   - Your Folders should now look like this
   - Solution folder
     - EmptyKeys
+      - Common
+      - Generator
+      - FNA
+      - Monogame
+      - Sunburn
     - MonoGame Game
 
 - Add a reference to these three dlls in the MonoGame Project
