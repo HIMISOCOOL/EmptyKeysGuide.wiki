@@ -28,7 +28,7 @@ The following is to get started with EmptyKeys with Monogame
 5. Right Click The UserInteface Project and click Properties, go down to Build Events and add Edit Post-Build...
   - Add the Following (replace `<MonoGame Game>` with the name of your project): 
     ```
-    $(ProjectDir)..\EmptyKeys\Generator\ekUiGen.exe -i=$(ProjectDir) -o=$(ProjectDir)..\<MonoGame Game>\UI -    oa=$(ProjectDir)..\<MonoGame Game>\Content -rm=MonoGame
+    $(ProjectDir)..\EmptyKeys\Generator\ekUiGen.exe -i=$(ProjectDir) -o=$(ProjectDir)..\<MonoGame Game>\UI -   oa=$(ProjectDir)..\<MonoGame Game>\Content -rm=MonoGame
     ```
 
 6. Add a WPF UserControl to the UserInterface Project
