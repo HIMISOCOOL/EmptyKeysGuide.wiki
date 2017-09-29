@@ -1,32 +1,30 @@
 The following is to get started with EmptyKeys with Monogame
 
 ***
-
-
 1. Create a Monogame project
-  - Add a Folder called UI to the project
+    - Add a Folder called UI to the project
 
 2. Extract EmptyKeysUIvxxxx.zip to a folder called EmptyKeys in the same folder that has the sln file
-  - Your Folders should now look like this
-  - Solution folder
-    - EmptyKeys
-      - Common
-      - Generator
-      - FNA
-      - Monogame
-      - Sunburn
-    - MonoGame Game
+    - Your Folders should now look like this
+    - Solution folder
+      - EmptyKeys
+        - Common
+        - Generator
+        - FNA
+        - Monogame
+        - Sunburn
+      - MonoGame Game
 
 3. Add a reference to these three dlls in the MonoGame Project
-  - EmptyKeys.UserInterface (EmptyKeys/Common/AnyCPU)
-  - EmptyKeys.UserInterface.Core (EmptyKeys/Common/AnyCPU)
-  - EmptyKeys.UserInterface.MonogGame (EmptyKeys/MonoGame/AnyCPU)
+    - EmptyKeys.UserInterface (EmptyKeys/Common/AnyCPU)
+    - EmptyKeys.UserInterface.Core (EmptyKeys/Common/AnyCPU)
+    - EmptyKeys.UserInterface.MonogGame (EmptyKeys/MonoGame/AnyCPU)
 
 4. Create a WPF User Control Library called UserInterface
-  - Add a reference to EmptyKeys.UserInterface.Designer (in the folder EmptyKeys/Generator/AnyCPU)
+    - Add a reference to EmptyKeys.UserInterface.Designer (in the folder EmptyKeys/Generator/AnyCPU)
 
 5. Right Click The UserInteface Project and click Properties, go down to Build Events and add Edit Post-Build...
-  - Add the Following (replace `<MonoGame Game>` with the name of your project): 
+    - Add the Following (replace `<MonoGame Game>` with the name of your project): 
     ```
     $(ProjectDir)..\EmptyKeys\Generator\ekUiGen.exe -i=$(ProjectDir) -o=$(ProjectDir)..\<MonoGame Game>\UI -   oa=$(ProjectDir)..\<MonoGame Game>\Content -rm=MonoGame
     ```
@@ -34,12 +32,12 @@ The following is to get started with EmptyKeys with Monogame
 6. Add a WPF UserControl to the UserInterface Project
 
 7. Add EmptyKeys.UserInterface.Designer as an xmlns on the control like so
-  - `xmlns:ek="clr-namespace:EmptyKeys.UserInterface.Designer;assembly=EmptyKeys.UserInterface.Designer"`
-  - (if you get errors saying UIRoot doesn't exist in the namespace, locate the dll, go to properties and unblock the file)
+    - `xmlns:ek="clr-namespace:EmptyKeys.UserInterface.Designer;assembly=EmptyKeys.UserInterface.Designer"`
+    - (if you get errors saying UIRoot doesn't exist in the namespace, locate the dll, go to properties and unblock the file)
 
 8. Change the root element from `UserControl` to `ek:UIRoot` and rename the File to BasicUI
-  - (If you get errors saying type 'ek:UIRoot' was not found, locate the dll, go to properties and unblock the file)
-  - You can delete UserControl.cs from the project, it won't be used 
+    - (If you get errors saying type 'ek:UIRoot' was not found, locate the dll, go to properties and unblock the file)
+    - You can delete UserControl.cs from the project, it won't be used 
 
 9. Add some basic xaml to the control like this
   `<TextBlock Text="Hello World" Grid.Row="0" />`
@@ -50,12 +48,12 @@ The following is to get started with EmptyKeys with Monogame
     - In the MonoGame project, right click the UI folder and add the generated class(es)
 
 11. Double click on Content.mgcb to open the Monogame Content Builder
-  - Add the spritefont "Segoe_UI_9_Regular" and any other media you would like by right clicking "content" and pressing "add item" from the content folder in your MonoGame project
-  - Press f6 to build the assets, the space on the right of the program will show if it was successful after a few seconds
+    - Add the spritefont "Segoe_UI_9_Regular" and any other media you would like by right clicking "content" and pressing "add item" from the content folder in your MonoGame project
+    - Press f6 to build the assets, the space on the right of the program will show if it was successful after a few seconds
 
-12. Under Game1.cs in the MonoGame project add the following lines
-  
-    ``` C#
+12. Under Game1.cs in the MonoGame project add the following lines:
+
+``` C#
 public class Game1 : Game
     {
         GraphicsDeviceManager graphics;
@@ -134,7 +132,7 @@ public class Game1 : Game
 
     ![Gray screen](http://i.imgur.com/GFRoocw.png)
 
- - To enable the UI elements to be transparent
+    - To enable the UI elements to be transparent
 
     ![Transparent background](http://i.imgur.com/bFQZgcv.png), 
 
